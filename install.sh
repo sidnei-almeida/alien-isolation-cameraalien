@@ -139,6 +139,7 @@ echo
 if [ ! -f "$GAME_DIR/AlienIsolationQuickTurn.asi" ]; then
   echo "  Quick turn: install the QuickTurn mod too (it recognises B + left stick back and keeps B from"
   echo "  opening the inventory); CameraAlien then makes the turn fast. Camera fixes work without it."
+  echo "  QuickTurn: https://www.nexusmods.com/alienisolation/mods/187"
 fi
 echo "  Settings: $GAME_DIR/CameraAlien.ini (can be edited while the game runs)"
 echo "  Log: $GAME_DIR/CameraAlien.log"

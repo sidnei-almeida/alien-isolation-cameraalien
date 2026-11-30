@@ -95,7 +95,7 @@ lista cada endereço, campo e medição.
 
 ## O giro rápido
 
-O comando em si (**B + analógico esquerdo para trás**, ou a tecla **G**) vem do mod **QuickTurn**, que também impede
+O comando em si (**B + analógico esquerdo para trás**, ou a tecla **G**) vem do mod [**QuickTurn**](https://www.nexusmods.com/alienisolation/mods/187), que também impede
 o B de abrir a roda do inventário. Sozinho, o QuickTurn gira empurrando o analógico da câmera por você, então fica
 preso ao mesmo limite de 170°/s: nos nossos testes, nenhum giro dele chegou a 180° antes do corte de segurança
 (depois de uns 900 ms), e ele deixava o analógico esquerdo bloqueado por uns 650 ms.
@@ -140,7 +140,7 @@ se isso acontecer.
 - **Um controle.** As correções de câmera funcionam com qualquer controle XInput, inclusive pelo Steam Input.
 - Um **carregador ASI**: [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader). Se você já usa
   mods como Alias Isolation, Mouse Fix ou VozAlien, provavelmente já tem; senão, os instaladores colocam.
-- Para o giro rápido: o mod **QuickTurn** (`AlienIsolationQuickTurn.asi`).
+- Para o giro rápido: o mod [**QuickTurn**](https://www.nexusmods.com/alienisolation/mods/187) (`AlienIsolationQuickTurn.asi`), no Nexus Mods.
 
 ## Instalação
 
@@ -237,7 +237,7 @@ usá-lo).
 |---|---|
 | Nenhum `CameraAlien.log` | O carregador ASI não está carregando. No Proton, confira o `WINEDLLOVERRIDES` nas opções de inicialização. |
 | `signature mismatch ... NOT patched` | Não é a versão Steam, ou o jogo foi atualizado. Aquela parte do mod fica desligada de propósito. |
-| O giro rápido não faz nada | O QuickTurn não está instalado, ou `DuracaoMs = 0`. Veja se o log do próprio QuickTurn registra o giro. |
+| O giro rápido não faz nada | O [QuickTurn](https://www.nexusmods.com/alienisolation/mods/187) não está instalado, ou `DuracaoMs = 0`. Veja se o log do próprio QuickTurn registra o giro. |
 | A visão anda sozinha | Só com `CorrigirZonaMorta = 1`: suba a `ZonaMorta` para `0.12` ou `0.15`. |
 | Senti falta do peso antigo | Ponha `Inercia = 0.3` (ou até `1`) jogando e compare. |
 | O antivírus acusa o `.asi` | Mods ASI são DLLs sem assinatura injetadas por um carregador; compile você mesmo a partir do código, se tiver dúvida. |
@@ -263,7 +263,7 @@ No Windows, use um shell **MINGW32** do MSYS2 (`pacman -S mingw-w64-i686-gcc`) e
 
 ## Créditos
 
-- O autor do **QuickTurn**, pelo comando de giro e pelo tratamento do B, que o CameraAlien usa como base.
+- O autor do [**QuickTurn**](https://www.nexusmods.com/alienisolation/mods/187), pelo comando de giro e pelo tratamento do B, que o CameraAlien usa como base.
 - **lukeman3000**: [Mouse Fix / Sevastopol Patch](https://github.com/lukeman3000/sevastopol-patch) (MIT), cujas
   anotações sobre o código da câmera foram o ponto de partida para achar o caminho do controle.
 - **ThirteenAG**: [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) (MIT), baixado pelos instaladores quando necessário.

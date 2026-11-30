@@ -95,7 +95,7 @@ lists every address, structure field and measurement.
 
 ## The quick turn
 
-The gesture itself (**B + left stick back**, or the **G** key) comes from the **QuickTurn** mod, which also keeps B
+The gesture itself (**B + left stick back**, or the **G** key) comes from the [**QuickTurn**](https://www.nexusmods.com/alienisolation/mods/187) mod, which also keeps B
 from opening the inventory wheel. On its own, QuickTurn turns by pushing the camera stick for you, so it is bound
 by the same 170°/s limit: in our tests none of its turns reached 180° before its safety cutoff (after ~900 ms),
 and it kept the left stick blocked for about 650 ms.
@@ -138,7 +138,7 @@ It is off by default because a worn stick may drift with a small deadzone; raise
 - **A controller.** The camera fixes work with any XInput pad, including controllers through Steam Input.
 - An **ASI loader**: [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader). If you already use
   mods such as Alias Isolation, Mouse Fix or VozAlien you probably have it; otherwise the installers add it.
-- For the quick turn: the **QuickTurn** mod (`AlienIsolationQuickTurn.asi`).
+- For the quick turn: the [**QuickTurn**](https://www.nexusmods.com/alienisolation/mods/187) mod (`AlienIsolationQuickTurn.asi`), on Nexus Mods.
 
 ## Installation
 
@@ -235,7 +235,7 @@ Or simply delete `CameraAlien.asi` from the game folder. The ASI loader is left 
 |---|---|
 | No `CameraAlien.log` at all | The ASI loader isn't loading. On Proton check the `WINEDLLOVERRIDES` launch option. |
 | `signature mismatch ... NOT patched` | Not the Steam build, or the game was updated. That part of the mod stays off by design. |
-| Quick turn does nothing | QuickTurn isn't installed, or `DuracaoMs = 0`. Check that QuickTurn's own log shows the turn. |
+| Quick turn does nothing | [QuickTurn](https://www.nexusmods.com/alienisolation/mods/187) isn't installed, or `DuracaoMs = 0`. Check that QuickTurn's own log shows the turn. |
 | The view creeps on its own | Only with `CorrigirZonaMorta = 1`: raise `ZonaMorta` to `0.12` or `0.15`. |
 | I miss the old weight | Set `Inercia = 0.3` (or anything up to `1`) while playing and compare. |
 | Antivirus flags the `.asi` | ASI mods are unsigned DLLs injected by a loader; build it yourself from source if in doubt. |
@@ -261,7 +261,7 @@ On Windows, use an MSYS2 **MINGW32** shell (`pacman -S mingw-w64-i686-gcc`) and 
 
 ## Credits
 
-- The author of **QuickTurn**, for the quick turn gesture and the B handling that CameraAlien builds on.
+- The author of [**QuickTurn**](https://www.nexusmods.com/alienisolation/mods/187), for the quick turn gesture and the B handling that CameraAlien builds on.
 - **lukeman3000**: [Mouse Fix / Sevastopol Patch](https://github.com/lukeman3000/sevastopol-patch) (MIT), whose
   notes on the camera code were the starting point for finding the gamepad path.
 - **ThirteenAG**: [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) (MIT), downloaded by the installers when needed.

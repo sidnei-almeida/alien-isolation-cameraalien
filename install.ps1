@@ -132,6 +132,7 @@ function Install-CameraAlien([string]$GameDir, [bool]$Uninstall) {
         if (-not (Test-Path -LiteralPath (Join-Path $GameDir 'AlienIsolationQuickTurn.asi'))) {
             Write-Host '  Quick turn: install the QuickTurn mod too (it recognises B + left stick back and keeps B from'
             Write-Host '  opening the inventory); CameraAlien then makes the turn fast. Camera fixes work without it.'
+            Write-Host '  QuickTurn: https://www.nexusmods.com/alienisolation/mods/187'
         }
         Write-Host "  Settings: $(Join-Path $GameDir 'CameraAlien.ini') (can be edited while the game runs)"
         Write-Host "  Log: $(Join-Path $GameDir 'CameraAlien.log')"
