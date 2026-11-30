@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8ee36b"/>
+    </marker>
+    <marker id="arrow-dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f7d66"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b120d"/>
+      <stop offset="1" stop-color="#101a13"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" rx="14" fill="url(#bg)"/>
+
+  <g>
+    <rect x="30" y="40" width="250" height="96" rx="10" fill="#131c16" stroke="#2f5c39" stroke-width="2"/>
+    <text x="155" y="82" text-anchor="middle" font-size="22" font-weight="600" fill="#e6efe8">Right stick</text>
+    <text x="155" y="110" text-anchor="middle" font-size="15" fill="#9fb3a5">your thumb</text>
+  </g>
+  <g>
+    <rect x="420" y="40" width="300" height="96" rx="10" fill="#131c16" stroke="#2f5c39" stroke-width="2"/>
+    <text x="570" y="82" text-anchor="middle" font-size="22" font-weight="600" fill="#e6efe8">Game stick input</text>
+    <text x="570" y="110" text-anchor="middle" font-size="15" fill="#9fb3a5">first 31% of travel ignored</text>
+  </g>
+  <g>
+    <rect x="860" y="40" width="310" height="96" rx="10" fill="#131c16" stroke="#2f5c39" stroke-width="2"/>
+    <text x="1015" y="82" text-anchor="middle" font-size="22" font-weight="600" fill="#e6efe8">Camera target angle</text>
+    <text x="1015" y="110" text-anchor="middle" font-size="15" fill="#9fb3a5">where the view should point</text>
+  </g>
+  <line x1="280" y1="88" x2="414" y2="88" stroke="#5f7d66" stroke-width="2" marker-end="url(#arrow-dim)"/>
+  <line x1="720" y1="88" x2="854" y2="88" stroke="#8ee36b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="790" y1="92" x2="790" y2="190" stroke="#5f7d66" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="450" y="190" width="380" height="40" rx="20" fill="#15241a" stroke="#8ee36b" stroke-width="1.5"/>
+  <text x="640" y="216" text-anchor="middle" font-size="15" font-weight="600" fill="#b9f59a">CameraAlien: 8% deadzone (optional)</text>
+  <g>
+    <rect x="30" y="270" width="250" height="96" rx="10" fill="#131c16" stroke="#2f5c39" stroke-width="2"/>
+    <text x="155" y="312" text-anchor="middle" font-size="22" font-weight="600" fill="#e6efe8">QuickTurn mod</text>
+    <text x="155" y="340" text-anchor="middle" font-size="15" fill="#9fb3a5">B + left stick back</text>
+  </g>
+  <g>
+    <rect x="420" y="270" width="300" height="96" rx="10" fill="#15241a" stroke="#8ee36b" stroke-width="2.5"/>
+    <text x="570" y="312" text-anchor="middle" font-size="22" font-weight="700" fill="#b9f59a">CameraAlien turn</text>
+    <text x="570" y="340" text-anchor="middle" font-size="15" fill="#9fb3a5">180° in 350 ms, eased</text>
+  </g>
+  <line x1="280" y1="318" x2="414" y2="318" stroke="#8ee36b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="350" y="306" text-anchor="middle" font-size="13" fill="#9fb3a5">turn starts</text>
+  <path d="M720,290 C800,280 880,226 920,144" fill="none" stroke="#8ee36b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="910" y="272" text-anchor="start" font-size="13" fill="#cfe0d4">writes the angle</text>
+  <rect x="380" y="386" width="380" height="40" rx="20" fill="#15241a" stroke="#8ee36b" stroke-width="1.5"/>
+  <text x="570" y="412" text-anchor="middle" font-size="15" font-weight="600" fill="#b9f59a">Amanda still while turning, walks right after</text>
+  <g>
+    <rect x="860" y="470" width="310" height="96" rx="10" fill="#131c16" stroke="#2f5c39" stroke-width="2"/>
+    <text x="1015" y="512" text-anchor="middle" font-size="22" font-weight="600" fill="#e6efe8">What you see</text>
+    <text x="1015" y="540" text-anchor="middle" font-size="15" fill="#9fb3a5">visible angle chases the target</text>
+  </g>
+  <line x1="1055" y1="136" x2="1055" y2="464" stroke="#8ee36b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="1117" y="322" text-anchor="middle" font-size="14" fill="#cfe0d4">every frame</text>
+  <line x1="854" y1="518" x2="800" y2="518" stroke="#5f7d66" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="440" y="498" width="360" height="40" rx="20" fill="#15241a" stroke="#8ee36b" stroke-width="1.5"/>
+  <text x="620" y="524" text-anchor="middle" font-size="15" font-weight="600" fill="#b9f59a">CameraAlien: stops with the stick</text>
+</svg>

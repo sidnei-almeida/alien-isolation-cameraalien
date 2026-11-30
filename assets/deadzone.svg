@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b120d"/><stop offset="1" stop-color="#101a13"/></linearGradient></defs>
+  <rect width="1200" height="520" rx="14" fill="url(#bg)"/>
+  <text x="110" y="44" font-size="22" font-weight="700" fill="#e6efe8">Right stick response</text>
+  <line x1="110" y1="70" x2="110" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="440" x2="1140" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <text x="110" y="464" text-anchor="middle" font-size="14" fill="#9fb3a5">0%</text>
+  <text x="98" y="445" text-anchor="end" font-size="14" fill="#9fb3a5">0%</text>
+  <line x1="213" y1="70" x2="213" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="403" x2="1140" y2="403" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="316" y1="70" x2="316" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="366" x2="1140" y2="366" stroke="#1c2a20" stroke-width="1"/>
+  <text x="316" y="464" text-anchor="middle" font-size="14" fill="#9fb3a5">20%</text>
+  <text x="98" y="371" text-anchor="end" font-size="14" fill="#9fb3a5">20%</text>
+  <line x1="419" y1="70" x2="419" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="329" x2="1140" y2="329" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="522" y1="70" x2="522" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="292" x2="1140" y2="292" stroke="#1c2a20" stroke-width="1"/>
+  <text x="522" y="464" text-anchor="middle" font-size="14" fill="#9fb3a5">40%</text>
+  <text x="98" y="297" text-anchor="end" font-size="14" fill="#9fb3a5">40%</text>
+  <line x1="625" y1="70" x2="625" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="255" x2="1140" y2="255" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="728" y1="70" x2="728" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="218" x2="1140" y2="218" stroke="#1c2a20" stroke-width="1"/>
+  <text x="728" y="464" text-anchor="middle" font-size="14" fill="#9fb3a5">60%</text>
+  <text x="98" y="223" text-anchor="end" font-size="14" fill="#9fb3a5">60%</text>
+  <line x1="831" y1="70" x2="831" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="181" x2="1140" y2="181" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="934" y1="70" x2="934" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="144" x2="1140" y2="144" stroke="#1c2a20" stroke-width="1"/>
+  <text x="934" y="464" text-anchor="middle" font-size="14" fill="#9fb3a5">80%</text>
+  <text x="98" y="149" text-anchor="end" font-size="14" fill="#9fb3a5">80%</text>
+  <line x1="1037" y1="70" x2="1037" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="107" x2="1140" y2="107" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="1140" y1="70" x2="1140" y2="440" stroke="#1c2a20" stroke-width="1"/>
+  <line x1="110" y1="70" x2="1140" y2="70" stroke="#1c2a20" stroke-width="1"/>
+  <text x="1140" y="464" text-anchor="middle" font-size="14" fill="#9fb3a5">100%</text>
+  <text x="98" y="75" text-anchor="end" font-size="14" fill="#9fb3a5">100%</text>
+  <text x="625" y="498" text-anchor="middle" font-size="15" fill="#cfe0d4">stick travel</text>
+  <text x="34" y="255" text-anchor="middle" font-size="15" fill="#cfe0d4" transform="rotate(-90 34 255)">camera speed</text>
+  <rect x="110" y="70" width="319" height="370" fill="#2a1a14" opacity="0.55"/>
+  <text x="270" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#e0a080">dead: 31%</text>
+  <polyline points="110,440 429,440 1140,70" fill="none" stroke="#7d8f82" stroke-width="3" stroke-dasharray="8 6"/>
+  <polyline points="110,440 192,440 1140,70" fill="none" stroke="#8ee36b" stroke-width="3.5"/>
+  <circle cx="136" cy="440" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="187" cy="440" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="239" cy="440" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="290" cy="440" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="342" cy="440" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="393" cy="435" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="445" cy="408" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="496" cy="384" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="548" cy="369" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="599" cy="339" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="651" cy="316" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="702" cy="285" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="754" cy="261" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="805" cy="249" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="857" cy="243" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="908" cy="195" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="960" cy="200" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="1011" cy="157" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="1063" cy="119" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <circle cx="1114" cy="72" r="6" fill="#e6efe8" stroke="#0b120d" stroke-width="2"/>
+  <rect x="687" y="301" width="420" height="112" rx="10" fill="#111814" stroke="#2f5c39"/>
+  <line x1="707" y1="329" x2="747" y2="329" stroke="#7d8f82" stroke-width="3" stroke-dasharray="8 6"/><circle cx="727" cy="329" r="5" fill="#e6efe8"/>
+  <text x="761" y="334" font-size="15" fill="#cfe0d4">game (measured)</text>
+  <line x1="707" y1="361" x2="747" y2="361" stroke="#8ee36b" stroke-width="3.5"/>
+  <text x="761" y="366" font-size="15" fill="#b9f59a">CameraAlien, CorrigirZonaMorta = 1</text>
+  <text x="707" y="397" font-size="13" fill="#9fb3a5">dots: median of 1462 in-game readings</text>
+</svg>
