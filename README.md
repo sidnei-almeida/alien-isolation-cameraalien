@@ -58,7 +58,8 @@ the game's camera code where those limits live, and checks every byte before it 
   The game's own camera speed limit doesn't apply, so every turn completes.
 - **Walk away at once.** Amanda stays put while she turns and your left stick works again right at the end:
   push forward and she is already moving when the turn finishes. No waiting for anything to "let go".
-- **No accidental spins.** A short cooldown (600 ms) stops a second turn from firing by mistake.
+- **Turn again right away, never twice by mistake.** The next turn is accepted 100 ms after the last one ends, and
+  only once QuickTurn's push has stopped, so its tail can't fire a second spin.
 - **Optional deadzone fix.** The game ignores the first 31% of the right stick's travel. CameraAlien can replace
   that with 8%, so small, slow aims finally register. Off by default.
 - **Live settings.** Edit `CameraAlien.ini` while the game runs: changes apply within a second.
@@ -106,7 +107,7 @@ With CameraAlien installed:
 | Completes 180° | no, cut off before 180° | every time |
 | Turn time | ~900 ms, then cut off | 350 ms (configurable) |
 | Left stick usable again | ~650 ms after the start | ~270 ms, at the end of the turn |
-| Accidental double turn | possible | blocked for 600 ms |
+| Accidental double turn | possible | prevented; next turn 100 ms after the last |
 
 How it fits together: CameraAlien spots the moment QuickTurn starts its push (camera input at full while your
 real right stick rests), takes over, turns the target angle 180° on an eased curve, holds Amanda still, then hands
@@ -206,7 +207,7 @@ Edit `CameraAlien.ini` next to `AI.exe`. **Changes apply while the game is runni
 | `[GiroRapido] Curva` | `0` | `0` eases in and out; `1` starts fast and brakes at the end. |
 | `[GiroRapido] LiberarAntesMs` | `80` | How early before the end of the turn your left stick counts again. |
 | `[GiroRapido] TrasDepoisDeMs` | `150` | "Back" only counts if still held this long after the turn, so going from back to forward doesn't nudge you backwards. |
-| `[GiroRapido] IntervaloMs` | `600` | Minimum time between two turns. |
+| `[GiroRapido] IntervaloMs` | `100` | Minimum time between two turns, after the first one ends. |
 | `[Analogico] CorrigirZonaMorta` | `0` | `1` replaces the game's 31% right stick deadzone. |
 | `[Analogico] ZonaMorta` | `0.08` | Your deadzone when the fix is on. Raise it if the view drifts on its own. |
 | `[Diagnostico] Ativo` | `0` | `1` logs the raw stick against the camera input every frame. For bug reports only. |

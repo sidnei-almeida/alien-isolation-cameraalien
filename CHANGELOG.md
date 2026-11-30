@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-11-30)
+
+- **Shorter turn cooldown:** `IntervaloMs` now defaults to 100 ms (was 600). A new turn also waits until QuickTurn's
+  push has been gone for 3 frames, so its tail can't start a double turn even at 0.
+- The left stick hand-back after a turn now runs on its own clock (700 ms after the turn ends), so a short cooldown
+  doesn't bring back QuickTurn's ~650 ms stick block.
+
 ## 1.0.0 (2026-11-30)
 
 First public release.

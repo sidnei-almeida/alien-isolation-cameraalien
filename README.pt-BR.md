@@ -58,7 +58,8 @@ código da câmera onde esses limites ficam, e confere cada byte antes de mexer 
   O limite de velocidade da câmera do jogo não vale aqui, então todo giro completa.
 - **Saia andando na hora.** A Amanda fica parada enquanto gira, e o analógico esquerdo volta a valer bem no fim:
   empurre para a frente e ela já está andando quando o giro termina. Sem esperar nada "soltar".
-- **Sem giro sem querer.** Um intervalo curto (600 ms) impede um segundo giro por engano.
+- **Gire de novo na hora, nunca duas vezes sem querer.** O próximo giro vale 100 ms depois do fim do anterior, e só
+  quando o empurrão do QuickTurn já parou, então o final dele não dispara um segundo giro.
 - **Correção opcional da zona morta.** O jogo ignora os primeiros 31% do curso do analógico direito. O
   CameraAlien pode trocar isso por 8%, e a mira lenta e pequena finalmente responde. Vem desligada.
 - **Ajustes ao vivo.** Edite o `CameraAlien.ini` com o jogo aberto: vale em menos de um segundo.
@@ -106,7 +107,7 @@ Com o CameraAlien instalado:
 | Completa 180° | não, corta antes de 180° | sempre |
 | Tempo do giro | ~900 ms, e corta | 350 ms (ajustável) |
 | Analógico esquerdo de volta | ~650 ms depois do início | ~270 ms, no fim do giro |
-| Giro duplo sem querer | possível | bloqueado por 600 ms |
+| Giro duplo sem querer | possível | evitado; próximo giro 100 ms depois do anterior |
 
 Como as peças se encaixam: o CameraAlien percebe o momento em que o QuickTurn começa a empurrar (câmera recebendo
 comando no máximo com o seu analógico direito parado), assume, gira o ângulo alvo 180° numa curva suave, segura a
@@ -209,7 +210,7 @@ Edite o `CameraAlien.ini` ao lado do `AI.exe`. **As mudanças valem com o jogo a
 | `[GiroRapido] Curva` | `0` | `0` acelera e freia suave; `1` sai rápido e freia no fim. |
 | `[GiroRapido] LiberarAntesMs` | `80` | Quanto antes do fim do giro o analógico esquerdo volta a valer. |
 | `[GiroRapido] TrasDepoisDeMs` | `150` | "Para trás" só vale se você continuar segurando por esse tempo depois do giro, para não dar um passinho de ré ao levar o analógico de trás para a frente. |
-| `[GiroRapido] IntervaloMs` | `600` | Tempo mínimo entre dois giros. |
+| `[GiroRapido] IntervaloMs` | `100` | Tempo mínimo entre dois giros, contado do fim do primeiro. |
 | `[Analogico] CorrigirZonaMorta` | `0` | `1` troca a zona morta de 31% do analógico direito. |
 | `[Analogico] ZonaMorta` | `0.08` | A sua zona morta com a correção ligada. Suba se a visão andar sozinha. |
 | `[Diagnostico] Ativo` | `0` | `1` registra o analógico real contra a entrada da câmera a cada quadro. Só para relatar problemas. |

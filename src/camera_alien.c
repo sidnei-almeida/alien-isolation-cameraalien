@@ -10,7 +10,8 @@
  *    pushes the camera input to full while the real right stick rests, but the camera turns at most ~170 deg/s at
  *    full stick, so 180 deg takes over a second. We spot that push and turn the target yaw ourselves, 180 deg in
  *    [GiroRapido] DuracaoMs with an eased curve, keep Amanda still while turning, hand the real left stick back to
- *    the game right at the end (QuickTurn would block it for ~650 ms) and refuse a new turn for IntervaloMs.
+ *    the game right at the end (QuickTurn would block it for ~650 ms) and accept the next turn after IntervaloMs
+ *    once QuickTurn's push has stopped.
  * 3. Deadzone (optional). The camera input arrives already deadzoned: magnitude = (r - 0.31) / 0.69 (measured).
  *    [Analogico] CorrigirZonaMorta re-maps it to our own, smaller deadzone.
  *
@@ -24,7 +25,7 @@
 #include <string.h>
 #include <math.h>
 
-#define CAMALIEN_VERSION "1.0.0"
+#define CAMALIEN_VERSION "1.0.1"
 #define IMAGE_BASE 0x400000u
 #define VA_SMOOTH 0x42E353u /* movss xmm1,[1.0] ; subss xmm1,[esi+0xD4] ; movss [esp+1C],xmm1 ; call powf */
 #define VA_INPUT 0x42D200u  /* camera vfunc 15: void __thiscall(float dt, Input *in) */
@@ -44,7 +45,9 @@ static volatile LONG g_dz_fix = 0;
 /* quick turn (v0.4): when QuickTurn starts its turn, we rotate the camera target yaw ourselves, 180 deg in a fixed time */
 static volatile LONG g_turn_ms = 350;      /* 0 = off (QuickTurn alone) */
 static volatile LONG g_turn_curve = 0;     /* 0 = smooth in/out, 1 = fast start, soft stop */
-static volatile LONG g_cooldown_ms = 600;  /* after a turn ends, no new turn for this long */
+static volatile LONG g_cooldown_ms = 100;  /* after a turn ends, no new turn for this long */
+#define STICK_HOLD_MS 700.0                /* keep passing the real left stick this long after the turn ends:
+                                            * QuickTurn alone blocks it until ~650 ms after the turn starts */
 static volatile LONG g_after_turn;         /* we own the left stick: 1 = hold still (turning), 2 = real stick */
 static volatile LONG g_release_early = 80; /* ms before the turn ends when the real left stick starts passing */
 static volatile LONG g_back_grace = 150;   /* "back" only passes if still held this long after the turn ends */
@@ -97,7 +100,7 @@ static void load_config(int first) {
     if (grace < 0) grace = 0;
     if (first || grace != g_back_grace) LOG("config: GiroRapido TrasDepoisDeMs=%ld", grace);
     g_back_grace = grace;
-    LONG cool = ini_i("GiroRapido", "IntervaloMs", 600);
+    LONG cool = ini_i("GiroRapido", "IntervaloMs", 100);
     if (cool < 0) cool = 0;
     if (cool > 5000) cool = 5000;
     if (first || cool != g_cooldown_ms) LOG("config: GiroRapido IntervaloMs=%ld", cool);
@@ -278,7 +281,7 @@ static int install_xinput_hook(void) {
 }
 
 enum { QT_IDLE, QT_TURNING, QT_SETTLE };
-static int g_qt_state, g_qt_frames;
+static int g_qt_state, g_qt_frames, g_qt_quiet;
 static float g_qt_yaw0, g_qt_dir;
 static LARGE_INTEGER g_qt_t0;
 static double qt_ms_since(LARGE_INTEGER t0) {
@@ -296,6 +299,8 @@ static void quick_turn(uint8_t *in, XState *xs, int *have, uint32_t cam) {
     if (!g_enabled || g_turn_ms <= 0 || !cam || in[0x28]) { g_qt_state = QT_IDLE; g_qt_frames = 0; g_after_turn = 0; return; }
     if (!*have) *have = read_pad(xs);
     if (!*have) return;
+    if (g_after_turn == 2 && g_qt_state != QT_TURNING && g_turn_end.QuadPart && qt_ms_since(g_turn_end) > STICK_HOLD_MS)
+        g_after_turn = 0; /* QuickTurn has let go of the left stick by now */
     float *yaw = (float *)(cam + 0x204);
     float rr = sqrtf(nshort(xs->rx) * nshort(xs->rx) + nshort(xs->ry) * nshort(xs->ry));
     float gy = *(const float *)(in + 4);
@@ -325,6 +330,7 @@ static void quick_turn(uint8_t *in, XState *xs, int *have, uint32_t cam) {
         if (p >= 1.0f) {
             LOG("quick turn: 180 deg in %.0f ms (curve %ld)", ms, (long)g_turn_curve);
             g_qt_state = QT_SETTLE;
+            g_qt_quiet = 0;
             QueryPerformanceCounter(&g_qt_t0);
             g_after_turn = 2;
             QueryPerformanceCounter(&g_turn_end);
@@ -332,13 +338,15 @@ static void quick_turn(uint8_t *in, XState *xs, int *have, uint32_t cam) {
         return;
     }
     case QT_SETTLE: {
-        /* After the turn: no new turn for IntervaloMs, swallow QuickTurn's leftover push while the right stick rests
-         * (so a repeated B + back can't start its slow turn either), and keep owning the left stick until QuickTurn
-         * lets go. Real right-stick input always passes. Hard stop at IntervaloMs + 1500 ms. */
+        /* After the turn: swallow QuickTurn's leftover push / corrections while the right stick rests. A new turn is
+         * accepted once IntervaloMs has passed AND that push has been gone for 3 frames in a row, so its tail can
+         * never start a second turn. Real right-stick input always passes. Hard stop 1500 ms after IntervaloMs.
+         * The left stick is handed back on its own clock (STICK_HOLD_MS), not here. */
         double ms = qt_ms_since(g_qt_t0);
         int qt_busy = fabsf(gy) > 0.02f && resting;
-        if ((ms >= (double)g_cooldown_ms && !qt_busy) || ms > (double)g_cooldown_ms + 1500.0) {
-            g_qt_state = QT_IDLE; g_qt_frames = 0; g_after_turn = 0;
+        g_qt_quiet = qt_busy ? 0 : g_qt_quiet + 1;
+        if ((ms >= (double)g_cooldown_ms && g_qt_quiet >= 3) || ms > (double)g_cooldown_ms + 1500.0) {
+            g_qt_state = QT_IDLE; g_qt_frames = 0;
             return;
         }
         if (qt_busy) *(float *)(in + 4) = 0.0f;
