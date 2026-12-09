@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (1.1.0)
+
+- **Cinematic smoothing** (`[Cinematico]`, off by default): smooths the turn speed like a fluid-head tripod. The view
+  eases into a pan (`AceleracaoMs`) and out of it (`FrenagemMs`), and never glides more than `ParadaMaxGraus` after you
+  let go, so fast flicks still stop short. Frame-rate independent (2 ms sub-steps). Off during quick turns and with
+  the mouse.
+- While the smoothing is on, the game's own 0.1 s acceleration ramp (it restarts at 25% speed every time the stick
+  crosses 10%) is held at its end, so slow pans no longer hitch.
+- **Steam Input layout** in `extras/steam-input/`: right stick with its own 4% round deadzone, linear, full output at
+  98%; meant for `CorrigirZonaMorta = 1` with `ZonaMorta = 0.01`.
+
 ## 1.0.1 (2026-11-30)
 
 - **Shorter turn cooldown:** `IntervaloMs` now defaults to 100 ms (was 600). A new turn also waits until QuickTurn's

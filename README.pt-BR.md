@@ -213,6 +213,9 @@ Edite o `CameraAlien.ini` ao lado do `AI.exe`. **As mudanças valem com o jogo a
 | `[GiroRapido] IntervaloMs` | `100` | Tempo mínimo entre dois giros, contado do fim do primeiro. |
 | `[Analogico] CorrigirZonaMorta` | `0` | `1` troca a zona morta de 31% do analógico direito. |
 | `[Analogico] ZonaMorta` | `0.08` | A sua zona morta com a correção ligada. Suba se a visão andar sozinha. |
+| `[Cinematico] AceleracaoMs` | `0` | Câmera de tripé com cabeça fluida (desligada por padrão): tempo para a visão pegar a velocidade pedida. `150` para gravar. |
+| `[Cinematico] FrenagemMs` | `0` | Tempo para frear quando você alivia ou solta. `300` para gravar; `0` = para junto com o analógico. |
+| `[Cinematico] ParadaMaxGraus` | `3` | O máximo que a visão desliza depois de soltar, por mais rápido que você estivesse girando. `0` = sem limite. |
 | `[Diagnostico] Ativo` | `0` | `1` registra o analógico real contra a entrada da câmera a cada quadro. Só para relatar problemas. |
 
 ## Desinstalar

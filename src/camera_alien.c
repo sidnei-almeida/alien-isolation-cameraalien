@@ -14,6 +14,8 @@
  *    once QuickTurn's push has stopped.
  * 3. Deadzone (optional). The camera input arrives already deadzoned: magnitude = (r - 0.31) / 0.69 (measured).
  *    [Analogico] CorrigirZonaMorta re-maps it to our own, smaller deadzone.
+ * 4. Cinematic smoothing (optional). [Cinematico] smooths the camera input (the turn SPEED, not the angle), like a
+ *    fluid-head tripod: the view eases into a pan and out of it, with no rubberband tail.
  *
  * Every patch site is checked byte for byte before it is touched; on any mismatch that part stays stock.
  * The ini is re-read while the game runs (checked every 250 ms).
@@ -25,7 +27,7 @@
 #include <string.h>
 #include <math.h>
 
-#define CAMALIEN_VERSION "1.0.1"
+#define CAMALIEN_VERSION "1.1.0-dev"
 #define IMAGE_BASE 0x400000u
 #define VA_SMOOTH 0x42E353u /* movss xmm1,[1.0] ; subss xmm1,[esi+0xD4] ; movss [esp+1C],xmm1 ; call powf */
 #define VA_INPUT 0x42D200u  /* camera vfunc 15: void __thiscall(float dt, Input *in) */
@@ -54,6 +56,9 @@ static volatile LONG g_back_grace = 150;   /* "back" only passes if still held t
 static LARGE_INTEGER g_turn_end;           /* QPC at turn end; 0 while turning */
 static volatile float g_dz = 0.08f;       /* our deadzone, fraction of stick travel */
 static volatile float g_game_dz = 0.31f;  /* measured: camera magnitude = (r - 0.31) / 0.69 */
+/* cinematic smoothing (v1.1): times in ms to cover 95% of a speed change, 0 = instant; coast cap in degrees */
+static volatile LONG g_cine_rise = 0, g_cine_fall = 0;
+static volatile float g_cine_stop = 3.0f;
 
 /* ------------------------------------------------------------------ log */
 static CRITICAL_SECTION g_log_cs;
@@ -111,6 +116,20 @@ static void load_config(int first) {
         LOG("config: GiroRapido DuracaoMs=%ld Curva=%ld", tms, tcurve);
     g_turn_ms = tms;
     g_turn_curve = tcurve;
+    LONG crise = ini_i("Cinematico", "AceleracaoMs", 0);
+    LONG cfall = ini_i("Cinematico", "FrenagemMs", 0);
+    float cstop = ini_f("Cinematico", "ParadaMaxGraus", 3.0f);
+    if (crise < 0) crise = 0;
+    if (crise > 2000) crise = 2000;
+    if (cfall < 0) cfall = 0;
+    if (cfall > 3000) cfall = 3000;
+    if (cstop < 0.0f) cstop = 0.0f;
+    if (cstop > 90.0f) cstop = 90.0f;
+    if (first || crise != g_cine_rise || cfall != g_cine_fall || cstop != g_cine_stop)
+        LOG("config: Cinematico AceleracaoMs=%ld FrenagemMs=%ld ParadaMaxGraus=%.1f", crise, cfall, cstop);
+    g_cine_rise = crise;
+    g_cine_fall = cfall;
+    g_cine_stop = cstop;
     float dz = ini_f("Analogico", "ZonaMorta", 0.08f);
     float gdz = ini_f("Analogico", "ZonaMortaDoJogo", 0.31f);
     if (dz < 0.0f) dz = 0.0f;
@@ -355,6 +374,60 @@ static void quick_turn(uint8_t *in, XState *xs, int *have, uint32_t cam) {
     }
 }
 
+/* Cinematic smoothing. Filters the camera input vector (x = pitch, y = yaw: the turn speed the game will apply), not
+ * the angle, so the view eases into a pan and out of it without a rubberband tail.
+ *  - Speeding up (target magnitude >= current): exponential, tau = AceleracaoMs / 3 (95% in AceleracaoMs).
+ *  - Slowing down / letting go: tau_f = FrenagemMs / 3, shortened at speed: above v_ref = stop / (2 tau_f) deg/s it is
+ *    tau_f * (v_ref / v)^2, which bounds the coast after letting go to ParadaMaxGraus however fast the turn was
+ *    (coast = integral of v dt <= 2 v_ref tau_f). Slow pans glide; fast flicks stop short.
+ *  - Integrated in <= 2 ms sub-steps, so it feels the same at 30 or 144 fps.
+ *  - While AceleracaoMs > 0 the game's own acceleration ramp (cam+0x244 -> 0x435A70: from 0.25 to 1.0 over
+ *    acceleration_duration, restarted every time the input magnitude crosses 0.1) is held at its end: our rise
+ *    replaces it, and slow pans no longer dip to 25% speed when they cross 10% of the stick.
+ *  - Off while a quick turn owns the camera, with the mouse, or when the camera object changes. */
+static float g_cv_x, g_cv_y;
+static uint32_t g_cv_cam;
+static void cinematic(float dt, uint8_t *in, uint32_t cam) {
+    int on = g_enabled && (g_cine_rise > 0 || g_cine_fall > 0) && cam && !in[0x28];
+    int turn_free = g_qt_state == QT_IDLE && g_qt_frames == 0; /* no quick turn starting, running or settling */
+    if (cam != g_cv_cam) { g_cv_x = g_cv_y = 0.0f; g_cv_cam = cam; }
+    if (!on || !turn_free || !(dt > 0.0f) || dt > 0.25f) { g_cv_x = g_cv_y = 0.0f; return; }
+    float tx = *(const float *)(in + 0x00), ty = *(const float *)(in + 0x04);
+    if (!in[0x29]) tx = ty = 0.0f;
+    float tm = sqrtf(tx * tx + ty * ty);
+    float tr = (float)g_cine_rise / 3000.0f, tf = (float)g_cine_fall / 3000.0f, stop = g_cine_stop;
+    float full = 180.0f * *(const float *)(cam + 0xC4) * *(const float *)(in + 0x20); /* deg/s at full stick */
+    if (!(full > 1.0f && full < 2000.0f)) full = 171.0f;
+    int n = (int)ceilf(dt / 0.002f);
+    if (n < 1) n = 1;
+    if (n > 128) n = 128;
+    float h = dt / (float)n;
+    for (int i = 0; i < n; i++) {
+        float cur = sqrtf(g_cv_x * g_cv_x + g_cv_y * g_cv_y), tau;
+        if (tm >= cur) tau = tr;
+        else {
+            tau = tf;
+            if (stop > 0.0f && tf > 0.0f) {
+                float vref = stop / (2.0f * tf), v = cur * full;
+                if (v > vref) { float q = vref / v; tau = tf * q * q; }
+            }
+        }
+        float a = tau > 0.0f ? 1.0f - expf(-h / tau) : 1.0f;
+        g_cv_x += (tx - g_cv_x) * a;
+        g_cv_y += (ty - g_cv_y) * a;
+    }
+    float m = sqrtf(g_cv_x * g_cv_x + g_cv_y * g_cv_y);
+    if (tm == 0.0f && m < 0.003f) { g_cv_x = g_cv_y = 0.0f; m = 0.0f; } /* under 0.5 deg/s: stopped */
+    *(float *)(in + 0x00) = g_cv_x;
+    *(float *)(in + 0x04) = g_cv_y;
+    *(float *)(in + 0x10) = m;
+    in[0x29] = m > 0.0f;
+    if (g_cine_rise > 0) {
+        float *ramp = (float *)(cam + 0x244), dur = *(const float *)(cam + 0xE0);
+        if (dur > 0.0f && dur < 5.0f && *ramp < dur) *ramp = dur;
+    }
+}
+
 /* called on the game thread at the top of the camera vfunc, every frame */
 __attribute__((force_align_arg_pointer)) static void __cdecl on_input(float dt, uint8_t *in, uint32_t cam) {
     if (!in) return;
@@ -367,6 +440,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl on_input(float dt, 
         remap_deadzone(in, &xs, have);
     }
     quick_turn(in, &xs, &have, cam);
+    cinematic(dt, in, cam);
     if (!g_diag) return;
     DWORD now = GetTickCount();
     if (now - g_last_sample < 33) return;
