@@ -9,7 +9,7 @@ can't smooth it over time, so the work is split:
 | Right stick deadzone: 4%, round (`deadzone_enable_type` 2 = custom, `deadzone_shape` 1 = circle, inner 1310) | Steam Input |
 | Linear response, full output from 98% of the travel (outer 32000) | Steam Input |
 | The game's own 31% deadzone, removed | CameraAlien `[Analogico] CorrigirZonaMorta = 1`, `ZonaMorta = 0.01` |
-| Easing into and out of turns, capped glide after letting go | CameraAlien `[Cinematico] 150 / 300 / 3` |
+| Easing into and out of turns, capped glide after letting go | CameraAlien `[Cinematico] 150 / 450 / 12` |
 
 Every button is the standard gamepad layout, so B stays B and the QuickTurn gesture (B + left stick back) still works.
 
