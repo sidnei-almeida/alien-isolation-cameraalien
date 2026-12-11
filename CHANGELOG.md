@@ -8,6 +8,9 @@
   the mouse.
 - While the smoothing is on, the game's own 0.1 s acceleration ramp (it restarts at 25% speed every time the stick
   crosses 10%) is held at its end, so slow pans no longer hitch.
+- **Right stick response curve** (`[Analogico] Expoente`, default `1.0` = linear): turn speed = stick travel ^
+  `Expoente`, so above 1 the first part of the travel is slower and fine aim uses more of the stick, while full travel
+  is still full speed. Applies live, with or without `CorrigirZonaMorta`.
 - **Steam Input layout** in `extras/steam-input/`: right stick with its own 4% round deadzone, linear, full output at
   98%; meant for `CorrigirZonaMorta = 1` with `ZonaMorta = 0.01`.
 

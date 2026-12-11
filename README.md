@@ -210,6 +210,7 @@ Edit `CameraAlien.ini` next to `AI.exe`. **Changes apply while the game is runni
 | `[GiroRapido] IntervaloMs` | `100` | Minimum time between two turns, after the first one ends. |
 | `[Analogico] CorrigirZonaMorta` | `0` | `1` replaces the game's 31% right stick deadzone. |
 | `[Analogico] ZonaMorta` | `0.08` | Your deadzone when the fix is on. Raise it if the view drifts on its own. |
+| `[Analogico] Expoente` | `1.0` | Right stick response: turn speed = travel ^ `Expoente`. `1.0` = linear; `1.5` turns slower in the first part of the travel (35% speed at half travel) for fine aim, full travel still full speed. |
 | `[Cinematico] AceleracaoMs` | `0` | Fluid-head camera (off by default): time for the view to pick up the speed you ask for. `150` for recording. |
 | `[Cinematico] FrenagemMs` | `0` | Time to slow down when you ease off or let go. `300` for recording; `0` = stops with the stick. |
 | `[Cinematico] ParadaMaxGraus` | `3` | The most the view glides after you let go, however fast you were turning. `0` = no limit. |

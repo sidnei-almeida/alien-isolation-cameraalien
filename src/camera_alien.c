@@ -56,6 +56,7 @@ static volatile LONG g_back_grace = 150;   /* "back" only passes if still held t
 static LARGE_INTEGER g_turn_end;           /* QPC at turn end; 0 while turning */
 static volatile float g_dz = 0.08f;       /* our deadzone, fraction of stick travel */
 static volatile float g_game_dz = 0.31f;  /* measured: camera magnitude = (r - 0.31) / 0.69 */
+static volatile float g_curve = 1.0f;     /* right stick response: speed = magnitude ^ g_curve (1 = linear, v1.1) */
 /* cinematic smoothing (v1.1): times in ms to cover 95% of a speed change, 0 = instant; coast cap in degrees */
 static volatile LONG g_cine_rise = 0, g_cine_fall = 0;
 static volatile float g_cine_stop = 3.0f;
@@ -136,6 +137,11 @@ static void load_config(int first) {
     if (gdz < 0.05f) gdz = 0.05f;
     if (gdz > 0.6f) gdz = 0.6f;
     if (dz > gdz) dz = gdz;
+    float curve = ini_f("Analogico", "Expoente", 1.0f);
+    if (!(curve >= 0.5f)) curve = 0.5f;
+    if (curve > 3.0f) curve = 3.0f;
+    if (first || curve != g_curve) LOG("config: Analogico Expoente=%.2f", curve);
+    g_curve = curve;
     if (first || en != g_enabled || k != g_inertia || diag != g_diag || dzfix != g_dz_fix || dz != g_dz || gdz != g_game_dz)
         LOG("config: Ativo=%ld Inercia=%.2f CorrigirZonaMorta=%ld ZonaMorta=%.2f ZonaMortaDoJogo=%.2f Diagnostico=%ld",
             en, k, dzfix, dz, gdz, diag);
@@ -221,6 +227,19 @@ static int remap_deadzone(uint8_t *in, const XState *xs, int have_pad) {
     *px = ux * m; *py = uy * m; *pm = m;
     in[0x29] = 1;
     return 1;
+}
+
+/* Right stick response curve ([Analogico] Expoente): magnitude m (0..1, past the deadzone) becomes m ^ Expoente,
+ * direction kept. Above 1 the first part of the travel turns slower, so fine aim uses more of the stick, and full
+ * travel is still full speed. Input at full magnitude (QuickTurn's push) is left as it is. */
+static void response_curve(uint8_t *in) {
+    float k = g_curve;
+    if (k == 1.0f || !in[0x29]) return;
+    float *px = (float *)(in + 0x00), *py = (float *)(in + 0x04), *pm = (float *)(in + 0x10);
+    float m = *pm;
+    if (!(m > 1e-6f) || m >= 1.0f) return;
+    float c = powf(m, k), s = c / m;
+    *px *= s; *py *= s; *pm = c;
 }
 
 static float wrap1(float a) { while (a > 1.0f) a -= 2.0f; while (a < -1.0f) a += 2.0f; return a; }
@@ -439,6 +458,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl on_input(float dt, 
         have = read_pad(&xs);
         remap_deadzone(in, &xs, have);
     }
+    if (g_enabled && !in[0x28]) response_curve(in);
     quick_turn(in, &xs, &have, cam);
     cinematic(dt, in, cam);
     if (!g_diag) return;
