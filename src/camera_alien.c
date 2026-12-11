@@ -458,8 +458,10 @@ __attribute__((force_align_arg_pointer)) static void __cdecl on_input(float dt, 
         have = read_pad(&xs);
         remap_deadzone(in, &xs, have);
     }
-    if (g_enabled && !in[0x28]) response_curve(in);
     quick_turn(in, &xs, &have, cam);
+    /* after quick_turn: its 0.9 "push" and 0.02 "busy" thresholds are for QuickTurn's linear input, and whatever it
+     * swallowed is zero by now, so the curve only shapes what reaches the camera */
+    if (g_enabled && !in[0x28]) response_curve(in);
     cinematic(dt, in, cam);
     if (!g_diag) return;
     DWORD now = GetTickCount();
